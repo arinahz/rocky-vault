@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard Google Ads · Jom Digital</title>
+<style>
+:root{
+  --oren:#EE6502; --charcoal:#323231; --pearl:#FDF6F0;
+  --bg:#FDF6F0; --panel:#FFFFFF; --line:#E6DDD3; --fg:#323231; --muted:#6B6761;
+  --bad:#B42318; --warn:#B54708; --ok:#2E7D32; --blue:#1E4A7A;
+  --radius:10px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font-family:Poppins,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;font-size:15px;line-height:1.5;font-variant-numeric:tabular-nums}
+.wrap{max-width:1120px;margin:0 auto;padding:24px 20px 64px}
+.top{background:var(--charcoal);color:#fff;border-radius:var(--radius);padding:22px 24px;margin-bottom:20px;border-left:6px solid var(--oren)}
+.brand{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--oren);font-weight:600}
+.top h1{font-size:26px;font-weight:600;margin:6px 0 8px;color:#fff;line-height:1.25}
+.top p{margin:0;color:#ECE6DF}
+.snap{margin-top:12px;font-size:13px;color:#CFC8BF;border-top:1px solid #4a4947;padding-top:10px}
+.controls{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin-bottom:24px}
+.controls label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
+.inp,select{font:inherit;color:var(--fg);background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+.inp{width:7em}
+.btn{font:inherit;border-radius:8px;padding:7px 14px;border:1px solid var(--line);background:#fff;color:var(--fg);cursor:pointer}
+.btn.oren{background:var(--oren);border-color:var(--oren);color:#fff}
+.hint{font-size:13px;color:var(--muted);margin:-8px 0 22px}
+.sec{margin-bottom:34px}
+.sec h2{font-size:19px;margin:0 0 10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sec h3{font-size:15px;margin:18px 0 8px}
+.tag{font-size:12px;background:var(--oren);color:#fff;border-radius:999px;padding:2px 10px;font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;min-width:0}
+.lbl{font-size:12px;color:var(--muted)}
+.num{font-size:26px;font-weight:600;line-height:1.2;margin:4px 0;overflow-wrap:anywhere}
+.def{font-size:12px;color:var(--muted);margin-top:6px}
+.list{margin:6px 0 0;padding-left:1.1em}
+.note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.rules{margin:0 0 12px}
+.chart{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:10px}
+.chart svg{display:block;width:100%;height:auto}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:6px 4px 2px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.tip{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.12);border-radius:8px;padding:6px 10px;font-size:12px;white-space:nowrap;z-index:3}
+.tw{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:12px;color:var(--muted);font-weight:600;background:#FAF6F1}
+td.n,th.n{text-align:right}
+tr:last-child td{border-bottom:0}
+.pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:600}
+.pill.kritikal{background:var(--bad);color:#fff}
+.pill.amaran{background:var(--warn);color:#fff}
+.pill.ok{background:var(--ok);color:#fff}
+.pill.tiada{border:1px solid var(--line);color:var(--muted)}
+.cadangan{display:grid;gap:12px}
+.cad{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--oren);border-radius:var(--radius);padding:16px}
+.cad.kritikal{border-left-color:var(--bad)}
+.cad h3{margin:0 0 4px;font-size:15px}
+.cad p{margin:4px 0;font-size:14px}
+.cad details{margin-top:8px;font-size:12.5px}
+.cad pre{font-size:12px;overflow-x:auto;background:#F6F1EA;padding:8px;border-radius:8px;margin:6px 0 0;white-space:pre-wrap}
+.aksi{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.ok-msg{color:var(--ok);font-size:13px;margin-top:6px}
+.msg{color:var(--muted);padding:10px 0}
+details.def-box{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:12px 16px}
+details.def-box summary{cursor:pointer;font-weight:600}
+footer{font-size:12.5px;color:var(--muted);margin-top:30px;border-top:1px solid var(--line);padding-top:14px}
+body.kosong #rumusan,body.kosong #search,body.kosong #dg,body.kosong #trend,body.kosong #flag,body.kosong #cadangan,body.kosong #kempen,body.kosong .controls,body.kosong .hint,body.kosong #definisi{display:none}
+.langkah{margin:8px 0 12px;padding-left:20px;font-size:14px}.langkah li{margin:3px 0}
+@media print{.btn,.controls,.hint{display:none}.wrap{padding:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="brand">Jom Digital · Claude × Google Ads</div>
+  <h1>Prestasi Google Ads anda</h1>
+  <p id="rumusan">—</p>
+  <div class="snap">Templat kosong. Data akaun anda hanya dimuat dalam browser anda sendiri. Tiada apa dihantar ke mana-mana.</div>
+</header>
+
+<section class="sec" id="muat">
+  <h2>Muat data <span class="tag">langkah 1</span></h2>
+  <p class="note" id="muat-status">Belum ada data. Dashboard ini kosong sehingga anda sambung Google Ads dan muatkan data akaun anda.</p>
+  <ol class="langkah">
+    <li>Sambung Claude ke Google Ads lewat Composio (ikut flow sesi, fasa 1).</li>
+    <li>Tekan <b>Salin prompt data</b>, tampal dalam Claude. Claude akan tarik data akaun anda dan beri satu blok JSON.</li>
+    <li>Salin JSON itu, tampal di kotak bawah, tekan <b>Muat data</b>.</li>
+  </ol>
+  <div class="aksi"><button class="btn oren" id="salin-prompt-data" type="button">Salin prompt data</button><span class="ok-msg" id="salin-ok" hidden>Prompt disalin.</span></div>
+  <textarea id="json-data" rows="6" placeholder="Tampal JSON daripada Claude di sini" style="width:100%;margin-top:10px;font:12px/1.4 ui-monospace,Menlo,monospace;padding:10px;border:1px solid var(--line);border-radius:10px;box-sizing:border-box"></textarea>
+  <div class="aksi"><button class="btn oren" id="muat-btn" type="button">Muat data</button><button class="btn" id="kosongkan" type="button">Kosongkan</button></div>
+  <div class="msg" id="muat-ralat" style="color:#B3261E" hidden></div>
+</section>
+
+<section class="controls" aria-label="Kawalan">
+  <label>Tempoh
+    <select id="tempoh">
+      <option value="7">7 hari lepas</option>
+      <option value="14">14 hari lepas</option>
+      <option value="30">30 hari lepas</option>
+    </select>
+  </label>
+  <label>Sasaran CPA (RM)
+    <input class="inp" id="cpa" type="number" min="1" step="1" value="31">
+  </label>
+  <label>Had CPC (RM)
+    <input class="inp" id="cpc" type="number" min="0.5" step="0.5" value="5">
+  </label>
+  <button class="btn" id="reset" type="button">Set semula</button>
+</section>
+<p class="hint">Selepas data dimuat, cuba ubah Sasaran CPA dan Had CPC. Flag dan Cadangan AI akan berubah.</p>
+
+<section class="sec" id="search">
+  <h2>Search <span class="tag" data-tempoh>—</span></h2>
+  <div class="cards" id="kpi-search"></div>
+</section>
+
+<section class="sec" id="dg">
+  <h2>Demand Gen <span class="tag" data-tempoh>—</span></h2>
+  <div class="cards" id="kpi-dg"></div>
+  <p class="note" id="dg-nota">—</p>
+</section>
+
+<section class="sec" id="trend">
+  <h2>Trend 30 hari: kos harian &amp; conversion</h2>
+  <div class="chart" id="carta-trend"></div>
+  <p class="note">Garis = kos sehari. Titik = hari ada conversion (Search). Carta ini tetap 30 hari supaya corak nampak, tak ikut pilihan tempoh di atas.</p>
+</section>
+
+<section class="sec" id="flag">
+  <h2>Flag ad group <span class="tag" data-tempoh>—</span></h2>
+  <p class="rules">Peraturan: <b>kritikal</b> bila kos setiap conversion melebihi 3× sasaran CPA, atau belum ada conversion tapi kos dah cecah <b id="had3x">—</b>. <b>Amaran</b> bila CPC melebihi had <b class="hadcpc">—</b>, atau CTR bawah 2% selepas 100 paparan.</p>
+  <div class="chart" id="carta-adgroup"></div>
+  <div class="tw">
+    <table>
+      <thead><tr>
+        <th>Ad group</th><th>Kempen</th><th>Status</th><th class="n">Kos</th><th class="n">Klik</th><th class="n">CPC</th><th class="n">CTR</th><th class="n">Conv</th><th class="n">Kos/conv</th><th>Flag</th>
+      </tr></thead>
+      <tbody id="jadual-adgroup"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="sec" id="cadangan">
+  <h2>Cadangan AI <span class="tag">apa client kena buat hari ini</span></h2>
+  <p class="rules">Setiap cadangan datang dari flag di atas. Tekan <b>Salin prompt</b> dan tampal dalam Claude yang dah disambung ke Composio. Claude akan validate dulu, tunjuk apa yang akan diubah, dan hanya tulis ke akaun selepas anda setuju.</p>
+  <div class="cadangan" id="senarai-cadangan"></div>
+  <p class="msg" id="cadangan-kosong" hidden>Tiada tindakan diperlukan. Semua ad group yang aktif dalam had. Cuba turunkan Sasaran CPA atau Had CPC untuk lihat cadangan muncul.</p>
+</section>
+
+<section class="sec" id="kempen">
+  <h2>Semua kempen <span class="tag" data-tempoh>—</span></h2>
+  <div class="tw">
+    <table>
+      <thead><tr>
+        <th>Kempen</th><th>Saluran</th><th>Status</th><th>Bidaan</th><th class="n">Bajet/hari</th><th class="n">Kos</th><th class="n">Klik</th><th class="n">CPC</th><th class="n">Conv</th><th class="n">Kos/conv</th>
+      </tr></thead>
+      <tbody id="jadual-kempen"></tbody>
+    </table>
+  </div>
+</section>
+
+<details class="def-box" id="definisi">
+  <summary>Definisi metrik &amp; cara baca</summary>
+  <ul class="list">
+    <li><b>Kos (spend)</b>: jumlah bayaran kepada Google dalam tempoh. Dari <code>metrics.cost_micros</code> ÷ 1,000,000.</li>
+    <li><b>CPC</b>: kos ÷ klik. Tinggi = keyword mahal atau bidaan terlalu agresif.</li>
+    <li><b>CTR</b>: klik ÷ paparan. Rendah = iklan tak relevan dengan carian, atau keyword terlalu luas.</li>
+    <li><b>CPM</b>: kos setiap 1,000 paparan. Metrik utama Demand Gen (bayar ikut paparan).</li>
+    <li><b>Conversion</b>: tindakan yang dikira oleh conversion action (contoh: Submit lead form, WhatsApp, panggilan).</li>
+    <li><b>Kos setiap conversion (CPA)</b>: kos ÷ conversion. Banding dengan sasaran.</li>
+    <li><b>Flag 3× CPA</b>: ad group yang belanja 3× sasaran tanpa hasil setimpal. Tindakan biasa: pause, tukar keyword ke phrase, tambah negative keyword.</li>
+    <li><b>Flag CPC &gt; had</b>: tindakan biasa: had bidaan CPC pada kempen (Maximize Clicks dengan had), atau buang keyword mahal.</li>
+    <li><b>Ad group PAUSED dalam tempoh</b>: masih boleh ada kos kalau ia berjalan sebelum di-pause. Itu sebab ia kekal dalam jadual tapi tiada cadangan pause.</li>
+    <li>Semua nombor datang daripada akaun Google Ads anda sendiri, ditarik oleh Claude lewat Composio dan ditampal di panel "Muat data".</li>
+  </ul>
+</details>
+
+<footer>Dibina oleh Jom Digital untuk sesi Claude × Google Ads. Boleh dibuka tanpa internet dan tanpa login.</footer>
+</div>
+
+<script>
+/* ============ DATA: kosong. Dimuat dari akaun anda (lihat panel "Muat data") ============ */
+// kempen: [id, nama, status, saluran, bidaan, bajet/hari, kos, paparan, klik, conv]
+let CAMPAIGNS = {"7":[],"14":[],"30":[]};
+let ZERO_AG = [];
+let AG_ACTIVE = {"7":[],"14":[],"30":[]};
+let CONVTYPES = {"7":[],"14":[],"30":[]};
+let DAILY = [];
+
+/* ============ ASAS ============ */
+const $ = (s)=>document.querySelector(s);
+const el = (tag, cls, txt)=>{ const e=document.createElement(tag); if(cls) e.className=cls; if(txt!==undefined) e.textContent=txt; return e; };
+const N = (v)=>Number(v)||0;
+const fmt = {
+  rm:(v)=> (v===null||v===undefined||Number.isNaN(Number(v))) ? '—' : 'RM'+Number(v).toLocaleString('ms-MY',{minimumFractionDigits:2,maximumFractionDigits:2}),
+  pct:(v)=> (v===null||v===undefined||Number.isNaN(Number(v))) ? '—' : (Number(v)*100).toFixed(1)+'%',
+  int:(v)=> (v===null||v===undefined||Number.isNaN(Number(v))) ? '—' : Number(v).toLocaleString('ms-MY',{maximumFractionDigits:0})
+};
+const TEMPOH = {"7":"7 hari lepas","14":"14 hari lepas","30":"30 hari lepas"};
+const DEF = {tempoh:"7", cpa:31, cpc:5};
+const state = {...DEF, abaikan:new Set(), disalin:new Set()};
+const HARI = new Date().toISOString().slice(0,10);
+const sasaran = ()=> N(state.cpa)||31;
+const had = ()=> N(state.cpc)||5;
+
+/* ============ KIRAAN (sama dengan dashboard live) ============ */
+function kempenRows(){ return CAMPAIGNS[state.tempoh].map(r=>({kempen_id:r[0],kempen:r[1],status:r[2],saluran:r[3],bidaan:r[4],bajet_harian:r[5],kos:r[6],paparan:r[7],klik:r[8],conversion:r[9]})); }
+function ringkas(saluran){
+  const s = kempenRows().filter(k=>k.saluran===saluran);
+  const kos=s.reduce((a,k)=>a+k.kos,0), klik=s.reduce((a,k)=>a+k.klik,0), paparan=s.reduce((a,k)=>a+k.paparan,0), conversion=s.reduce((a,k)=>a+k.conversion,0);
+  return {kos,klik,paparan,conversion,cpc:klik?kos/klik:null,ctr:paparan?klik/paparan:null,cpm:paparan?kos/paparan*1000:null,cpa:conversion?kos/conversion:null};
+}
+function jenisConv(saluran){
+  const m=new Map();
+  for(const r of CONVTYPES[state.tempoh]) if(r[1]===saluran) m.set(r[2],(m.get(r[2])||0)+r[3]);
+  return [...m].map(([jenis,conversion])=>({jenis,conversion})).sort((a,b)=>b.conversion-a.conversion);
+}
+function adgroupKira(){
+  const kempenMap = new Map(CAMPAIGNS['30'].map(r=>[r[0],r[1]]));
+  const rows = [...AG_ACTIVE[state.tempoh], ...ZERO_AG].map(r=>({adgroup_id:r[0],adgroup:r[1],status:r[2],kempen_id:r[3],kempen:kempenMap.get(r[3])||'',kempen_status:r[4],saluran:r[5],kos:r[6],paparan:r[7],klik:r[8],conversion:r[9]}));
+  const had3 = sasaran()*3;
+  return rows.filter(a=>a.kos>0||a.status==='ENABLED').map(a=>{
+    const cpc=a.klik?a.kos/a.klik:null, ctr=a.paparan?a.klik/a.paparan:null, cpa=a.conversion?a.kos/a.conversion:null;
+    const flag_cpa = a.conversion>0 ? cpa>had3 : a.kos>=had3;
+    const flag_cpc = cpc!==null && cpc>had();
+    const flag_ctr = a.paparan>=100 && ctr<0.02;
+    const sebab=[];
+    if(flag_cpa) sebab.push(a.conversion>0?'Kos/conv > 3× CPA':'Kos ≥ 3× CPA, 0 conv');
+    if(flag_cpc) sebab.push('CPC > RM'+had());
+    if(flag_ctr) sebab.push('CTR < 2%');
+    const tahap = flag_cpa?'kritikal':(flag_cpc||flag_ctr)?'amaran':a.kos>0?'ok':'tiada';
+    return {...a,cpc,ctr,cpa,had_3x:had3,flag_cpa,flag_cpc,flag_ctr,tahap,bendera:sebab.length?sebab.join(' · '):(a.kos>0?'OK':'Tiada belanja')};
+  }).sort((a,b)=>b.kos-a.kos);
+}
+function cadanganKira(){
+  const rm=(v)=>'RM'+Number(v).toFixed(2);
+  const ag=adgroupKira(), kempen=kempenRows(), out=[], kempenCpc=new Set();
+  for(const a of ag){
+    if(a.status!=='ENABLED'||(a.kempen_status&&a.kempen_status!=='ENABLED')) continue;
+    if(a.flag_cpa){
+      out.push({id:'pause-'+a.adgroup_id,jenis:'PAUSE_AD_GROUP',tahap:'kritikal',
+        tajuk:'Pause ad group "'+a.adgroup+'"',
+        sebab:a.conversion>0
+          ? rm(a.kos)+' untuk '+a.conversion+' conversion = '+rm(a.cpa)+' setiap conversion, melebihi 3× sasaran '+rm(sasaran())+' ('+rm(a.had_3x)+'). Kempen: '+a.kempen+'.'
+          : rm(a.kos)+' dibelanja tanpa conversion, dah cecah 3× sasaran '+rm(sasaran())+' ('+rm(a.had_3x)+'). Kempen: '+a.kempen+'.',
+        tindakan:'Tukar status ad group kepada PAUSED. Boleh enable semula bila-bila masa dari Google Ads.',
+        op:{ad_group_operation:{update:{resourceName:'customers/CUSTOMER_ID/adGroups/'+a.adgroup_id,status:'PAUSED'},updateMask:'status'}},
+        prompt:'Guna Composio Google Ads, akaun [CUSTOMER_ID] bawah MCC [MCC_ID]. Pause ad group "'+a.adgroup+'" (ID '+a.adgroup_id+') dalam kempen "'+a.kempen+'". Sebab: '+(a.conversion>0?rm(a.kos)+' untuk '+a.conversion+' conversion ('+rm(a.cpa)+' setiap satu), melebihi 3× sasaran CPA '+rm(sasaran())+'.':rm(a.kos)+' tanpa conversion, dah cecah 3× sasaran CPA '+rm(sasaran())+'.')+' Jalankan dengan validate_only dulu, tunjuk hasil, tunggu aku approve, baru tulis betul-betul.'});
+    } else if(a.flag_ctr){
+      out.push({id:'semak-'+a.adgroup_id,jenis:'SEMAK',tahap:'amaran',
+        tajuk:'Semak keyword & iklan ad group "'+a.adgroup+'"',
+        sebab:'CTR '+(a.ctr*100).toFixed(1)+'% dari '+a.paparan+' paparan, bawah 2%. Kempen: '+a.kempen+'.',
+        tindakan:'Tiada perubahan automatik. Semak keyword luas, tambah negative keyword, kemas headline.',
+        op:null,
+        prompt:'Guna Composio Google Ads, akaun [CUSTOMER_ID] bawah MCC [MCC_ID]. Ad group "'+a.adgroup+'" (kempen "'+a.kempen+'") ada CTR '+(a.ctr*100).toFixed(1)+'% dari '+a.paparan+' paparan. Tarik search terms dan keyword ad group ni, cadangkan negative keyword dan penambahbaikan headline. Jangan ubah apa-apa lagi, tunjuk cadangan dulu.'});
+    }
+    if(a.flag_cpc && a.saluran==='SEARCH') kempenCpc.add(a.kempen_id);
+  }
+  for(const k of kempen){
+    if(k.status!=='ENABLED'||k.saluran!=='SEARCH'||!kempenCpc.has(k.kempen_id)) continue;
+    const cpc=k.klik?k.kos/k.klik:0;
+    out.push({id:'cpc-'+k.kempen_id,jenis:'HAD_CPC',tahap:'amaran',
+      tajuk:'Hadkan CPC kempen "'+k.kempen+'" pada '+rm(had()),
+      sebab:'Ada ad group dalam kempen ini dengan CPC melebihi had '+rm(had())+'. CPC purata kempen '+rm(cpc)+' ('+k.klik+' klik, '+rm(k.kos)+').',
+      tindakan:'Set had bidaan CPC '+rm(had())+' pada kempen. Strategi bidaan jadi Maximize Clicks dengan had CPC (sekarang '+k.bidaan+').',
+      op:{campaign_operation:{update:{resourceName:'customers/CUSTOMER_ID/campaigns/'+k.kempen_id,targetSpend:{cpcBidCeilingMicros:String(Math.round(had()*1e6))}},updateMask:'target_spend.cpc_bid_ceiling_micros'}},
+      prompt:'Guna Composio Google Ads, akaun [CUSTOMER_ID] bawah MCC [MCC_ID]. Hadkan bidaan CPC kempen "'+k.kempen+'" (ID '+k.kempen_id+') pada '+rm(had())+' (Maximize Clicks dengan CPC bid ceiling). Jalankan dengan validate_only dulu, tunjuk hasil, tunggu aku approve, baru tulis betul-betul.'});
+  }
+  return out;
+}
+
+/* ============ PAPARAN ============ */
+function kad(label,nilai,def,defHtml){
+  const c=el('div','card'); c.appendChild(el('div','lbl',label)); c.appendChild(el('div','num',nilai));
+  const d=el('div','def'); if(defHtml) d.innerHTML=defHtml; else d.textContent=def||''; c.appendChild(d); return c;
+}
+function lukisKpi(){
+  const s=ringkas('SEARCH'), g=ringkas('DEMAND_GEN');
+  const ks=$('#kpi-search'); ks.replaceChildren();
+  ks.appendChild(kad('Kos (spend)',fmt.rm(s.kos),'Jumlah belanja kempen Search'));
+  ks.appendChild(kad('CPC',fmt.rm(s.cpc),'',`Kos ÷ klik. Had: <b>${fmt.rm(had())}</b>`));
+  ks.appendChild(kad('CTR',fmt.pct(s.ctr),'Klik ÷ paparan. Search sihat biasanya > 5%'));
+  ks.appendChild(kad('Conversion',fmt.int(s.conversion),'WhatsApp, borang, panggilan'));
+  ks.appendChild(kad('Kos setiap conversion',fmt.rm(s.cpa),'',`Sasaran: <b>${fmt.rm(sasaran())}</b>`));
+  const cj=el('div','card'); cj.appendChild(el('div','lbl','Jenis conversion'));
+  const ul=el('ul','list'); const jt=jenisConv('SEARCH');
+  if(!jt.length){ const li=el('li','msg','Tiada conversion dalam tempoh'); ul.appendChild(li); }
+  for(const r of jt){ const li=el('li'); li.appendChild(el('b','',fmt.int(r.conversion))); li.appendChild(document.createTextNode(' '+r.jenis)); ul.appendChild(li); }
+  cj.appendChild(ul); cj.appendChild(el('div','def','Ikut conversion action')); ks.appendChild(cj);
+  const kd=$('#kpi-dg'); kd.replaceChildren();
+  kd.appendChild(kad('Kos (spend)',fmt.rm(g.kos),'Jumlah belanja kempen Demand Gen'));
+  kd.appendChild(kad('CPM',fmt.rm(g.cpm),'Kos setiap 1,000 paparan'));
+  kd.appendChild(kad('CPC',fmt.rm(g.cpc),'Kos ÷ klik'));
+  kd.appendChild(kad('CTR',fmt.pct(g.ctr),'Demand Gen biasanya 0.5%–2%'));
+  kd.appendChild(kad('Conversion',fmt.int(g.conversion),'Ikut conversion action'));
+  kd.appendChild(kad('Kos setiap conversion',fmt.rm(g.cpa),'Kos ÷ conversion'));
+  const dg=kempenRows().filter(k=>k.saluran==='DEMAND_GEN'); const aktif=dg.filter(k=>k.status==='ENABLED').length, belanja=dg.filter(k=>k.kos>0).length;
+  $('#dg-nota').textContent = dg.length+' kempen Demand Gen dalam akaun, '+aktif+' aktif, '+belanja+' berbelanja dalam tempoh ini.'+(aktif===0?' Semua PAUSED: metrik di atas kosong sehingga satu kempen di-enable.':'');
+  // rumusan
+  const f=adgroupKira(); const flagged=f.filter(a=>a.tahap==='kritikal'||a.tahap==='amaran'), kritikal=f.filter(a=>a.tahap==='kritikal').length;
+  const lab=TEMPOH[state.tempoh]; let t=lab.charAt(0).toUpperCase()+lab.slice(1)+': Search belanja '+fmt.rm(s.kos)+' untuk '+fmt.int(s.conversion)+' conversion';
+  t+= s.cpa!==null ? ' ('+fmt.rm(s.cpa)+' setiap satu, sasaran '+fmt.rm(sasaran())+').' : ', belum ada conversion.';
+  t+= flagged.length ? ' '+flagged.length+' ad group kena flag'+(kritikal?', '+kritikal+' kritikal.':'.') : ' Tiada ad group kena flag.';
+  $('#rumusan').textContent=t;
+  document.querySelectorAll('[data-tempoh]').forEach(e=>e.textContent=lab);
+  $('#had3x').textContent=fmt.rm(sasaran()*3);
+  document.querySelectorAll('.hadcpc').forEach(e=>e.textContent=fmt.rm(had()));
+}
+
+const SVGNS='http://www.w3.org/2000/svg';
+const sv=(tag,attrs,txt)=>{ const e=document.createElementNS(SVGNS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); if(txt!==undefined) e.textContent=txt; return e; };
+function niceMax(v){ const p=Math.pow(10,Math.floor(Math.log10(v||1))); const m=v/p; const n=m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10; return n*p; }
+
+function lukisTrend(){
+  const host=$('#carta-trend'); host.replaceChildren();
+  const W=Math.max(320,host.clientWidth-20), H=280, m={t:14,r:16,b:30,l:52};
+  const svg=sv('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'Kos harian Search untuk 30 hari lepas, dengan titik pada hari ada conversion'});
+  const n=DAILY.length, ymax=niceMax(Math.max(...DAILY.map(d=>d[1]))*1.1);
+  const x=(i)=>m.l+(W-m.l-m.r)*i/(n-1), y=(v)=>H-m.b-(H-m.t-m.b)*v/ymax;
+  for(let k=0;k<=4;k++){ const v=ymax*k/4; svg.appendChild(sv('line',{x1:m.l,x2:W-m.r,y1:y(v),y2:y(v),stroke:'#E6DDD3'})); svg.appendChild(sv('text',{x:m.l-8,y:y(v)+4,'text-anchor':'end','font-size':11,fill:'#6B6761'},'RM'+Math.round(v))); }
+  const lab=[0,5,10,15,20,25,29];
+  const bln=['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'];
+  for(const i of lab){ const d=DAILY[i][0].split('-'); svg.appendChild(sv('text',{x:x(i),y:H-8,'text-anchor':'middle','font-size':11,fill:'#6B6761'},(+d[2])+' '+bln[+d[1]-1])); }
+  svg.appendChild(sv('path',{d:DAILY.map((d,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(d[1]).toFixed(1)).join(' '),fill:'none',stroke:'#EE6502','stroke-width':2.2}));
+  svg.appendChild(sv('path',{d:DAILY.map((d,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(0).toFixed(1)).join(' '),fill:'none',stroke:'#1E4A7A','stroke-width':2.2}));
+  DAILY.forEach((d,i)=>{ if(d[3]>0) svg.appendChild(sv('circle',{cx:x(i),cy:y(d[1]),r:3+Math.min(4,d[3]),fill:'#EE6502','fill-opacity':.9})); });
+  const guide=sv('line',{y1:m.t,y2:H-m.b,stroke:'#323231','stroke-dasharray':'4 4',style:'display:none'}); svg.appendChild(guide);
+  const tip=el('div','tip'); tip.hidden=true;
+  svg.addEventListener('pointermove',(ev)=>{
+    const r=svg.getBoundingClientRect(); const px=(ev.clientX-r.left)*(W/r.width);
+    const i=Math.max(0,Math.min(n-1,Math.round((px-m.l)/(W-m.l-m.r)*(n-1)))); const d=DAILY[i];
+    guide.setAttribute('x1',x(i)); guide.setAttribute('x2',x(i)); guide.style.display='';
+    tip.textContent=d[0]+' · Search '+fmt.rm(d[1])+', '+d[2]+' klik, '+d[3]+' conv'; tip.hidden=false;
+    tip.style.left=Math.min(Math.max(0,x(i)/W*r.width-80),r.width-260)+'px'; tip.style.top='4px';
+  });
+  svg.addEventListener('pointerleave',()=>{ tip.hidden=true; guide.style.display='none'; });
+  host.appendChild(svg); host.appendChild(tip);
+  const leg=el('div','legend'); const tot=DAILY.reduce((a,d)=>a+d[1],0);
+  [['#EE6502','Search (jumlah '+fmt.rm(tot)+')'],['#1E4A7A','Demand Gen (jumlah RM0.00)']].forEach(([c,t])=>{ const sp=el('span'); const i=el('i'); i.style.background=c; sp.appendChild(i); sp.appendChild(document.createTextNode(t)); leg.appendChild(sp); });
+  host.appendChild(leg);
+}
+
+function lukisBar(){
+  const host=$('#carta-adgroup'); host.replaceChildren();
+  const rows=adgroupKira().filter(a=>a.kos>0);
+  if(!rows.length){ host.appendChild(el('p','msg','Tiada ad group berbelanja dalam tempoh ini.')); return; }
+  const W=Math.max(320,host.clientWidth-20), bar=28, m={t:30,r:150,b:26,l:8};
+  const lw=Math.max(...rows.map(a=>a.adgroup.length))*6.8+14; m.l=Math.min(Math.max(70,lw),W*0.4);
+  const H=m.t+rows.length*bar+m.b, had3=sasaran()*3;
+  const xmax=niceMax(Math.max(Math.max(...rows.map(a=>a.kos)),had3)*1.1);
+  const x=(v)=>m.l+(W-m.l-m.r)*v/xmax;
+  const svg=sv('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'Kos setiap ad group berbanding garis 3 kali sasaran CPA; bar merah ialah ad group kritikal'});
+  for(let k=0;k<=4;k++){ const v=xmax*k/4; svg.appendChild(sv('text',{x:x(v),y:H-8,'text-anchor':'middle','font-size':11,fill:'#6B6761'},'RM'+Math.round(v))); }
+  const tip=el('div','tip'); tip.hidden=true;
+  rows.forEach((a,i)=>{
+    const yy=m.t+i*bar+4, hh=bar-8;
+    const r=sv('rect',{x:x(0),y:yy,width:Math.max(1,x(a.kos)-x(0)),height:hh,rx:3,fill:a.tahap==='kritikal'?'#B42318':a.tahap==='amaran'?'#B54708':'#1E4A7A'});
+    r.addEventListener('pointermove',(ev)=>{ const b=host.getBoundingClientRect(); tip.textContent=a.adgroup+' · '+fmt.rm(a.kos)+' · CPC '+fmt.rm(a.cpc)+' · CTR '+fmt.pct(a.ctr)+' · '+a.conversion+' conv'+(a.cpa!==null?' · '+fmt.rm(a.cpa)+'/conv':''); tip.hidden=false; tip.style.left=Math.min(ev.clientX-b.left+12,b.width-300)+'px'; tip.style.top=(ev.clientY-b.top-34)+'px'; });
+    r.addEventListener('pointerleave',()=>{ tip.hidden=true; });
+    svg.appendChild(r);
+    svg.appendChild(sv('text',{x:m.l-6,y:yy+hh/2+4,'text-anchor':'end','font-size':12,fill:'#323231'},a.adgroup));
+    svg.appendChild(sv('text',{x:x(a.kos)+5,y:yy+hh/2+4,'font-size':12,fill:'#323231'},fmt.rm(a.kos)+' · '+a.conversion+' conv'));
+  });
+  svg.appendChild(sv('line',{x1:x(had3),x2:x(had3),y1:m.t-4,y2:H-m.b,stroke:'#323231','stroke-dasharray':'4 4'}));
+  svg.appendChild(sv('text',{x:x(had3),y:m.t-12,'text-anchor':'middle','font-size':12,fill:'#6B6761'},'3× CPA = '+fmt.rm(had3)));
+  host.appendChild(svg); host.appendChild(tip);
+}
+
+function lukisJadualAdgroup(){
+  const tb=$('#jadual-adgroup'); tb.replaceChildren();
+  for(const a of adgroupKira()){
+    const tr=el('tr'); const td=(t,n)=>{ const c=el('td',n?'n':'',t); tr.appendChild(c); return c; };
+    td(a.adgroup);
+    td(a.kempen.length>26?a.kempen.slice(0,24)+'…':a.kempen).title=a.kempen;
+    td(a.kempen_status&&a.kempen_status!=='ENABLED'?a.status+' (kempen '+a.kempen_status+')':a.status).style.fontSize='13px';
+    td(fmt.rm(a.kos),1); td(fmt.int(a.klik),1); td(fmt.rm(a.cpc),1); td(fmt.pct(a.ctr),1); td(fmt.int(a.conversion),1); td(fmt.rm(a.cpa),1);
+    const f=el('td'); f.appendChild(el('span','pill '+a.tahap,a.bendera)); tr.appendChild(f);
+    tb.appendChild(tr);
+  }
+}
+function lukisJadualKempen(){
+  const tb=$('#jadual-kempen'); tb.replaceChildren();
+  for(const k of kempenRows()){
+    const tr=el('tr'); const td=(t,n)=>{ const c=el('td',n?'n':'',t); tr.appendChild(c); return c; };
+    td(k.kempen.length>48?k.kempen.slice(0,46)+'…':k.kempen).title=k.kempen;
+    td(k.saluran==='SEARCH'?'Search':k.saluran==='DEMAND_GEN'?'Demand Gen':k.saluran);
+    td(k.status); td(k.bidaan);
+    td(fmt.rm(k.bajet_harian),1); td(fmt.rm(k.kos),1); td(fmt.int(k.klik),1);
+    td(fmt.rm(k.klik?k.kos/k.klik:null),1); td(fmt.int(k.conversion),1); td(fmt.rm(k.conversion?k.kos/k.conversion:null),1);
+    tb.appendChild(tr);
+  }
+}
+async function salin(teks){
+  try{ await navigator.clipboard.writeText(teks); return true; }catch(e){
+    const t=document.createElement('textarea'); t.value=teks; document.body.appendChild(t); t.select();
+    let ok=false; try{ ok=document.execCommand('copy'); }catch(e2){} t.remove(); return ok;
+  }
+}
+function lukisCadangan(){
+  const host=$('#senarai-cadangan'); host.replaceChildren();
+  const rows=cadanganKira().filter(c=>!state.abaikan.has(c.id));
+  $('#cadangan-kosong').hidden = rows.length>0;
+  for(const c of rows){
+    const k=el('article','cad '+c.tahap);
+    k.appendChild(el('h3','',c.tajuk));
+    k.appendChild(el('p','','Sebab: '+c.sebab));
+    k.appendChild(el('p','','Tindakan: '+c.tindakan));
+    if(c.op){ const d=el('details'); d.appendChild(el('summary','','Lihat operasi yang akan dihantar (GOOGLEADS_BATCH_MUTATE)')); d.appendChild(el('pre','',JSON.stringify(c.op,null,2))); k.appendChild(d); }
+    const a=el('div','aksi'); const st=el('div','ok-msg'); st.hidden=!state.disalin.has(c.id); st.textContent='Prompt disalin. Tampal dalam Claude yang dah disambung ke Composio.';
+    const b1=el('button','btn oren','Salin prompt untuk Claude'); b1.type='button';
+    b1.addEventListener('click',async()=>{ const ok=await salin(c.prompt); state.disalin.add(c.id); st.textContent=ok?'Prompt disalin. Tampal dalam Claude yang dah disambung ke Composio.':'Salin gagal. Pilih dan salin prompt secara manual dari bawah.'; st.hidden=false; });
+    const b2=el('button','btn','Abaikan'); b2.type='button'; b2.addEventListener('click',()=>{ state.abaikan.add(c.id); lukisCadangan(); });
+    a.appendChild(b1); a.appendChild(b2); k.appendChild(a); k.appendChild(st);
+    const d2=el('details'); d2.appendChild(el('summary','','Lihat prompt'));
+    d2.appendChild(el('pre','',c.prompt)); k.appendChild(d2);
+    host.appendChild(k);
+  }
+}
+
+function semua(){ lukisKpi(); lukisJadualAdgroup(); lukisJadualKempen(); lukisBar(); lukisCadangan(); }
+function segarInput(){ $('#tempoh').value=state.tempoh; if(document.activeElement!==$('#cpa')) $('#cpa').value=state.cpa; if(document.activeElement!==$('#cpc')) $('#cpc').value=state.cpc; }
+
+$('#tempoh').addEventListener('change',e=>{ state.tempoh=e.target.value; semua(); });
+$('#cpa').addEventListener('input',e=>{ const v=Number(e.target.value); if(v>0){ state.cpa=v; state.abaikan.clear(); state.disalin.clear(); semua(); } });
+$('#cpc').addEventListener('input',e=>{ const v=Number(e.target.value); if(v>0){ state.cpc=v; state.abaikan.clear(); state.disalin.clear(); semua(); } });
+$('#reset').addEventListener('click',()=>{ Object.assign(state,DEF); state.abaikan.clear(); state.disalin.clear(); segarInput(); semua(); });
+let rz; window.addEventListener('resize',()=>{ clearTimeout(rz); rz=setTimeout(()=>{ if(adaData()){ lukisTrend(); lukisBar(); } },150); });
+
+
+/* ============ MUAT DATA ============ */
+const PROMPT_DATA = "Tarik data prestasi akaun Google Ads saya (guna tool Google Ads dalam Composio, query GAQL) dan pulangkan SATU blok JSON sahaja, tanpa penjelasan. Mata wang ikut akaun, kos dalam unit penuh (cost_micros / 1,000,000).\n\nStruktur JSON:\n{\n \"CAMPAIGNS\": {\"7\":[...],\"14\":[...],\"30\":[...]},\n \"ZERO_AG\": [...],\n \"AG_ACTIVE\": {\"7\":[...],\"14\":[...],\"30\":[...]},\n \"CONVTYPES\": {\"7\":[...],\"14\":[...],\"30\":[...]},\n \"DAILY\": [...]\n}\n\nTempoh \"7\",\"14\",\"30\" = 7, 14, 30 hari lepas (tak termasuk hari ini).\n- CAMPAIGNS[t] = satu baris setiap kempen yang ada data atau status ENABLED/PAUSED: [campaign_id, nama, status, saluran, bidaan, bajet_harian, kos, paparan, klik, conversions]. saluran = SEARCH atau DEMAND_GEN. bidaan = bidding_strategy_type.\n- AG_ACTIVE[t] = satu baris setiap ad group Search yang ada paparan dalam tempoh itu: [ad_group_id, nama, status_adgroup, campaign_id, status_kempen, saluran, kos, paparan, klik, conversions].\n- ZERO_AG = ad group Search tanpa paparan dalam 30 hari: [ad_group_id, nama, status_adgroup, campaign_id, status_kempen, saluran].\n- CONVTYPES[t] = [campaign_id, saluran, nama_conversion_action, conversions] ikut segments.conversion_action_name.\n- DAILY = 30 hari lepas, Search sahaja, satu baris sehari: [tarikh YYYY-MM-DD, kos, klik, conversions], susun dari lama ke baru.\n\nSertakan semua kempen termasuk yang PAUSED. Jangan letak ID akaun (customer ID) dalam JSON.";
+function adaData(){ return CAMPAIGNS['30'] && CAMPAIGNS['30'].length>0; }
+function ralat(m){ const e=$('#muat-ralat'); e.textContent=m; e.hidden=!m; }
+function paparan(){
+  document.body.classList.toggle('kosong',!adaData());
+  $('#muat-status').textContent = adaData() ? 'Data dimuat: '+CAMPAIGNS['30'].length+' kempen. Boleh muat semula dengan JSON baharu bila-bila masa.' : 'Belum ada data. Dashboard ini kosong sehingga anda sambung Google Ads dan muatkan data akaun anda.';
+  if(adaData()){ segarInput(); semua(); lukisTrend(); }
+}
+function muatJson(t){
+  let o; const m=t.match(/\{[\s\S]*\}/);
+  try{ o=JSON.parse(m?m[0]:t); }catch(e){ return 'JSON tak sah. Pastikan anda salin seluruh blok daripada Claude.'; }
+  for(const k of ['CAMPAIGNS','AG_ACTIVE','CONVTYPES']) for(const p of ['7','14','30']) if(!o[k]||!Array.isArray(o[k][p])) return 'Medan '+k+'["'+p+'"] tiada atau salah.';
+  if(!Array.isArray(o.ZERO_AG)||!Array.isArray(o.DAILY)) return 'Medan ZERO_AG atau DAILY tiada.';
+  if(!o.CAMPAIGNS['30'].length) return 'Tiada kempen dalam data 30 hari.';
+  CAMPAIGNS=o.CAMPAIGNS; AG_ACTIVE=o.AG_ACTIVE; CONVTYPES=o.CONVTYPES; ZERO_AG=o.ZERO_AG; DAILY=o.DAILY;
+  state.abaikan.clear(); state.disalin.clear();
+  return '';
+}
+$('#salin-prompt-data').addEventListener('click',async()=>{ const ok=await salin(PROMPT_DATA); const e=$('#salin-ok'); e.textContent=ok?'Prompt disalin. Tampal dalam Claude.':'Salin gagal.'; e.hidden=false; });
+$('#muat-btn').addEventListener('click',()=>{ const er=muatJson($('#json-data').value); ralat(er); if(!er) paparan(); });
+$('#kosongkan').addEventListener('click',()=>{ CAMPAIGNS={"7":[],"14":[],"30":[]}; AG_ACTIVE={"7":[],"14":[],"30":[]}; CONVTYPES={"7":[],"14":[],"30":[]}; ZERO_AG=[]; DAILY=[]; $('#json-data').value=''; ralat(''); paparan(); });
+
+paparan();
+</script>
+</body>
+</html>

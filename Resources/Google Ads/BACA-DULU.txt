@@ -1,0 +1,14 @@
+Claude x Google Ads · bahan peserta (Jom Digital)
+
+1. flow-sesi.html / .pdf / .png
+   Flow sesi dalam 5 fasa. Buka .html dalam browser (ada pautan ke dashboard).
+   .pdf dan .png untuk simpan atau cetak.
+
+2. dashboard-google-ads.html
+   Dashboard KOSONG. Buka dalam browser, tak perlu login atau internet.
+   Cara guna:
+   a. Sambung Claude ke Google Ads lewat Composio (flow sesi, fasa 1).
+   b. Tekan "Salin prompt data", tampal dalam Claude.
+   c. Claude pulangkan satu blok JSON. Tampal di kotak "Muat data", tekan Muat data.
+   Selepas itu anda nampak metrik Search dan Demand Gen, flag ad group
+   (3x CPA, CPC melebihi had) dan Cadangan AI. Data kekal dalam browser anda sahaja.
