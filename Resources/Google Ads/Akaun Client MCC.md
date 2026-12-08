@@ -11,16 +11,13 @@ Ditarik lewat Composio pada 2026-12-08.
 | IMAN WELLNESS AND HEALTH SDN BHD | 789-708-7745 | ENABLED |
 | Specky Panda | 715-537-4688 | ENABLED |
 
-## Akaun lain yang login awak boleh capai, tapi BUKAN bawah MCC ni
+## Menunggu approval
 
 | Customer ID | Nota |
 |---|---|
-| 415-391-4190 | Reca Clinic (MYR, Asia/Kuala_Lumpur), akses terus |
-| 856-960-6447 | Nama belum dapat dibaca (permission denied) |
-| 719-531-1593 | Nama belum dapat dibaca (permission denied) |
-| 897-858-9962 | Tidak aktif / belum enabled |
-| 764-801-4348 | Tidak aktif / belum enabled |
-| 739-675-1065 | Tidak aktif / belum enabled |
+| 719-531-1593 | Invitation link ke MCC, tunggu client accept (sejak 2026-12-08) |
+
+Akaun lain yang login boleh capai tapi bukan bawah MCC: abaikan (keputusan 2026-12-08).
 
 ## Isu sambungan Composio
 
