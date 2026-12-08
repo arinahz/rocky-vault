@@ -64,3 +64,11 @@ Bila guna cara ni: client belum ada akaun langsung. Kalau client dah ada akaun d
   - `USER_PERMISSION_DENIED`: biasanya lupa `login-customer-id`, atau link belum diterima client.
   - `CUSTOMER_NOT_FOUND` / ID salah: guna ID tanpa sengkang, pastikan bukan ID MCC yang dimasukkan sebagai customer_id.
   - Data kosong: anda query akaun MCC sendiri. MCC tiada kempen, query akaun client.
+
+## Nota Composio (diuji 2026-12-08)
+
+- `GOOGLEADS_LIST_ACCESSIBLE_CUSTOMERS`: senarai akaun yang login boleh capai terus. Tak beritahu mana MCC.
+- `GOOGLEADS_LIST_SUB_ACCOUNTS` dengan `customer_id` = MCC ID: cara paling cepat dapat senarai client (nama, ID, status). Cuba setiap ID dari senarai accessible; yang pulangkan sub_accounts tu MCC.
+- Tool GAQL (`GOOGLEADS_SEARCH_GAQL`, `GOOGLEADS_SEARCH_STREAM_GAQL`) tak ada parameter login-customer-id. Ia guna setting sambungan. Kalau sambungan dibuat untuk satu akaun client, query ke MCC/client lain akan dapat `USER_PERMISSION_DENIED`. Penyelesaian: buat satu sambungan Composio Google Ads khas untuk MCC (login-customer-id = MCC ID), beri alias "MCC", dan guna sambungan tu untuk semua client.
+- User ada banyak sambungan Google Ads dalam Composio (satu per client). Mesti nyatakan `account` (ID sambungan) setiap kali panggil tool.
+- Senarai client semasa: `Resources/Google Ads/Akaun Client MCC.md`.
